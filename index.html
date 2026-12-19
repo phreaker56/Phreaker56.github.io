@@ -1,10 +1,11 @@
 <!DOCTYPE html>
 <html>
 <head>
-<title>PS4 9.00FW Phreaker56 HOST</title>
+<title>PHREAKER56 PS4 Exploit Host</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
 body {
-  background: linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.65)), url('bg.jpg') no-repeat center center fixed;
+  background: linear-gradient(rgba(0, 0, 0, 0.50), rgba(0, 0, 0, 0.75)), url('900goldhen/bg.jpg') no-repeat center center fixed;
   background-size: cover;
   color: #ffffff;
   font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
@@ -12,125 +13,98 @@ body {
   margin: 0;
   padding: 0;
 }
-.hud-panel {
-  background: linear-gradient(90deg, rgba(10, 12, 20, 0) 0%, rgba(10, 12, 20, 0.78) 20%, rgba(10, 12, 20, 0.78) 80%, rgba(10, 12, 20, 0) 100%);
-  border-top: 1px solid rgba(255, 255, 255, 0.12);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-  width: 85%;
-  margin: 150px auto;
-  padding: 45px 20px;
+.contenedor {
+  background: linear-gradient(90deg, rgba(10, 12, 20, 0) 0%, rgba(10, 12, 20, 0.82) 15%, rgba(10, 12, 20, 0.82) 85%, rgba(10, 12, 20, 0) 100%);
+  border-top: 1px solid rgba(56, 232, 255, 0.25);
+  border-bottom: 1px solid rgba(56, 232, 255, 0.25);
+  width: 88%;
+  margin: 110px auto;
+  padding: 40px 20px;
 }
 .titulo {
-  font-size: 36px;
+  font-size: 38px;
   font-weight: 700;
   letter-spacing: 3px;
   text-transform: uppercase;
-  margin: 0 0 18px 0;
-  color: #ffffff;
-  text-shadow: 0 0 15px rgba(255, 255, 255, 0.35);
+  margin: 0 0 12px 0;
+  text-shadow: 0 0 15px rgba(255, 255, 255, 0.3);
 }
 .titulo span {
-  color: #f5b942;
-  text-shadow: 0 0 18px rgba(245, 185, 66, 0.75);
+  color: #38e8ff;
+  text-shadow: 0 0 18px rgba(56, 232, 255, 0.85);
 }
-.linea-luz {
-  height: 2px;
-  width: 55%;
-  margin: 0 auto 45px auto;
-  background: linear-gradient(90deg, rgba(0,229,255,0) 0%, #f5b942 50%, rgba(0,229,255,0) 100%);
-  box-shadow: 0 0 10px rgba(245, 185, 66, 0.6);
-}
-#msgs {
-  font-size: 26px;
+.subtitulo {
+  font-size: 18px;
   font-weight: 300;
   letter-spacing: 2px;
-  color: #38e8ff;
-  text-shadow: 0 0 14px rgba(56, 232, 255, 0.7);
-  margin: 0 0 20px 0;
+  color: #cccccc;
+  margin-bottom: 35px;
 }
-.barra-progreso {
-  height: 3px;
-  width: 320px;
-  margin: 0 auto 55px auto;
-  background: rgba(255, 255, 255, 0.15);
-  border-radius: 3px;
-  overflow: hidden;
+.botones {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 18px;
+  max-width: 850px;
+  margin: 0 auto 45px auto;
 }
-.barra-relleno {
-  height: 100%;
-  width: 65%;
-  background: linear-gradient(90deg, #00c6ff, #f5b942);
-  box-shadow: 0 0 10px #38e8ff;
+.btn {
+  background: rgba(15, 25, 45, 0.75);
+  border: 1px solid #38e8ff;
+  border-radius: 10px;
+  color: #ffffff;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  padding: 16px 32px;
+  text-decoration: none;
+  box-shadow: 0 0 12px rgba(56, 232, 255, 0.25);
+  transition: 0.2s;
+}
+.btn:hover, .btn:focus {
+  background: #38e8ff;
+  color: #050a14;
+  box-shadow: 0 0 22px rgba(56, 232, 255, 0.9);
+}
+.btn-destacado {
+  border-color: #f5b942;
+  box-shadow: 0 0 15px rgba(245, 185, 66, 0.45);
+}
+.btn-destacado:hover, .btn-destacado:focus {
+  background: #f5b942;
+  color: #050a14;
+  box-shadow: 0 0 24px rgba(245, 185, 66, 0.95);
 }
 .creditos {
   font-size: 15px;
   font-weight: 300;
   letter-spacing: 1px;
-  color: #cccccc;
+  color: #aaaaaa;
 }
-.creditos a, .creditos span {
-  color: #f5b942;
-  text-decoration: none;
-  margin: 0 6px;
+.creditos span {
+  color: #38e8ff;
 }
 </style>
-<script src="int64.js"></script>
-<script src="rop.js"></script>
-<script src="kexploit.js"></script>
-<script src="webkit.js"></script>
 </head>
-<body onload="setTimeout(poc, 50);">
-<script>
-if (window.applicationCache.status=='0'){window.location.replace("cache.html");}
-</script>
+<body>
 
-<div class="hud-panel">
-  <h1 class="titulo">PS4 9.00FW <span>PHREAKER56</span> HOST</h1>
-  <div class="linea-luz"></div>
-  <h2 id="msgs">Loading GoldHEN v2.4b19... Please Wait</h2>
-  <div class="barra-progreso"><div id="barra" class="barra-relleno"></div></div>
+<div class="contenedor">
+  <h1 class="titulo"><span>PHREAKER56</span> PS4 EXPLOIT HOST</h1>
+  <div class="subtitulo">Selecciona tu versión de Firmware</div>
+
+  <div class="botones">
+    <a href="505/index.html" class="btn">5.05 FW</a>
+    <a href="672goldhen/index.html" class="btn">6.72 GoldHEN</a>
+    <a href="900goldhen/index.html" class="btn btn-destacado">9.00 GoldHEN v2.4b19</a>
+    <a href="900v3/index.html" class="btn">9.00 v3</a>
+    <a href="g2all/index.html" class="btn">GoldHEN All</a>
+    <a href="restore/index.html" class="btn">Restore Host</a>
+  </div>
+
   <div class="creditos">
-    Special Thanks to: <a href="https://twitter.com">@sleirsgoevy</a> ChendoChap <a href="https://twitter.com">@Znullptr</a> SiSTR0 &nbsp;|&nbsp; Host by <span>Phreaker56</span>
+    Host personalizado por <span>Phreaker56</span> &nbsp;|&nbsp; Exploits por @sleirsgoevy, ChendoChap, @Znullptr &amp; SiSTR0
   </div>
 </div>
 
-<script>
-function allset(){
-  msgs.innerHTML = LoadedMSG;
-  msgs.style.color = "#00ff9d";
-  msgs.style.textShadow = "0 0 15px rgba(0, 255, 157, 0.8)";
-  document.getElementById("barra").style.width = "100%";
-  document.getElementById("barra").style.background = "#00ff9d";
-}
-
-function load_poc(){
- var req = new XMLHttpRequest();
- req.responseType = "arraybuffer";
- req.open('GET', PLfile);
- req.send();
- req.onreadystatechange = function () {
-  if (req.readyState == 4) {
-   PLD = req.response;
-   var payload_buffer = chain.syscall(477, 0, PLD.byteLength*4 , 7, 0x1002, -1, 0);
-   var pl = p.array_from_address(payload_buffer, PLD.byteLength*4);
-   var padding = new Uint8Array(4 - (req.response.byteLength % 4) % 4);
-   var tmp = new Uint8Array(req.response.byteLength + padding.byteLength);
-   tmp.set(new Uint8Array(req.response), 0);
-   tmp.set(padding, req.response.byteLength);
-   var shellcode = new Uint32Array(tmp.buffer);
-   pl.set(shellcode,0);
-   var pthread = p.malloc(0x10);
-   chain.call(libKernelBase.add32(OFFSET_lk_pthread_create), pthread, 0x0, payload_buffer, 0);
-   allset();
-  }
- };
-}
-
-function jbdone(){
-  LoadedMSG = "GoldHEN v2.4b19 Loaded ...";
-  PLfile = "goldhen_2.4b19.bin";
-  setTimeout(load_poc, 500);
-}
-</script>
 </body>
 </html>
