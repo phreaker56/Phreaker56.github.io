@@ -1,50 +1,135 @@
 <!DOCTYPE html>
-<html><head>
-<title>PS4 Exploit Host by GamerHack</title>
-<link rel="stylesheet" href="style.css">
+<html>
+<head>
+<title>PS4 9.00FW Phreaker56 HOST</title>
+<style>
+body {
+  background: linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.65)), url('bg.jpg') no-repeat center center fixed;
+  background-size: cover;
+  color: #ffffff;
+  font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  text-align: center;
+  margin: 0;
+  padding: 0;
+}
+.hud-panel {
+  background: linear-gradient(90deg, rgba(10, 12, 20, 0) 0%, rgba(10, 12, 20, 0.78) 20%, rgba(10, 12, 20, 0.78) 80%, rgba(10, 12, 20, 0) 100%);
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  width: 85%;
+  margin: 150px auto;
+  padding: 45px 20px;
+}
+.titulo {
+  font-size: 36px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin: 0 0 18px 0;
+  color: #ffffff;
+  text-shadow: 0 0 15px rgba(255, 255, 255, 0.35);
+}
+.titulo span {
+  color: #f5b942;
+  text-shadow: 0 0 18px rgba(245, 185, 66, 0.75);
+}
+.linea-luz {
+  height: 2px;
+  width: 55%;
+  margin: 0 auto 45px auto;
+  background: linear-gradient(90deg, rgba(0,229,255,0) 0%, #f5b942 50%, rgba(0,229,255,0) 100%);
+  box-shadow: 0 0 10px rgba(245, 185, 66, 0.6);
+}
+#msgs {
+  font-size: 26px;
+  font-weight: 300;
+  letter-spacing: 2px;
+  color: #38e8ff;
+  text-shadow: 0 0 14px rgba(56, 232, 255, 0.7);
+  margin: 0 0 20px 0;
+}
+.barra-progreso {
+  height: 3px;
+  width: 320px;
+  margin: 0 auto 55px auto;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 3px;
+  overflow: hidden;
+}
+.barra-relleno {
+  height: 100%;
+  width: 65%;
+  background: linear-gradient(90deg, #00c6ff, #f5b942);
+  box-shadow: 0 0 10px #38e8ff;
+}
+.creditos {
+  font-size: 15px;
+  font-weight: 300;
+  letter-spacing: 1px;
+  color: #cccccc;
+}
+.creditos a, .creditos span {
+  color: #f5b942;
+  text-decoration: none;
+  margin: 0 6px;
+}
+</style>
+<script src="int64.js"></script>
+<script src="rop.js"></script>
+<script src="kexploit.js"></script>
+<script src="webkit.js"></script>
 </head>
-<body>
+<body onload="setTimeout(poc, 50);">
 <script>
-var histlength=history.length;history.go(-histlength 2);
+if (window.applicationCache.status=='0'){window.location.replace("cache.html");}
 </script>
-<h1 id=msgs>PS4 Exploit Host by GamerHack</h1>
-<hr>
-<br>
-<div id=menu>
-<h1 style="font-size: 18px;color: yellow;">Select Your Firmware</h1>
-<button class="btn btn-multi" onmouseover="msgs.innerHTML='PS4 GoldHEN Host for 5.05 and 7.00 to 14.02 FW - (Auto Exploit Selection)'" onmouseout="msgs.innerHTML='PS4 Exploit Host by GamerHack'" onclick="location.replace('g2all/index.html')"> GoldHEN Multi FW </button>
-<button class="btn" onmouseover="msgs.innerHTML='PS4 5.05 FW Host v2.5'" onmouseout="msgs.innerHTML='PS4 Exploit Host by GamerHack'" onclick="location.replace('505/index.html')"> 5.05 FW v2.5 </button>
-<a href="672goldhen/index.html"><button class="btn" onmouseover="msgs.innerHTML='PS4 6.72 FW GoldHEN Host'" onmouseout="msgs.innerHTML='PS4 Exploit Host by GamerHack'"> 6.72 FW GoldHEN </button></a>
-<a href="672/index.html"><button class="btn" onmouseover="msgs.innerHTML='PS4 6.72 FW Host v3.0'" onmouseout="msgs.innerHTML='PS4 Exploit Host by GamerHack'"> 6.72 FW v3.0 </button></a>
-<br>
-<a href="900goldhen/index.html"><button class="btn" onmouseover="msgs.innerHTML='PS4 9.00 FW GoldHEN Host - (FontFaceSet Webkit)'" onmouseout="msgs.innerHTML='PS4 Exploit Host by GamerHack'"> 9.00 FW GoldHEN </button></a>
-<a href="900v3/index.html"><button class="btn" onmouseover="msgs.innerHTML='PS4 9.00 FW Host v3.0 - (FontFaceSet Webkit)'" onmouseout="msgs.innerHTML='PS4 Exploit Host by GamerHack'"> 9.00 FW v3.0 </button></a>
-<br>
-<button class="btn" onmouseover="msgs.innerHTML='Restore a Host to User&#8217;s Guide without using DNS'" onmouseout="msgs.innerHTML='PS4 Exploit Host by GamerHack'" onclick="location.replace('restore/index.html')"> Restore Host </button>
-<br>
-<button class="btn btn-onln" onmouseover="msgs.innerHTML='If you like my work you can support me with a donation.'" onmouseout="msgs.innerHTML='PS4 Exploit Host by GamerHack'" onclick="donations()" style="margin-top: 137px;margin-bottom: 77px;width: 468px;"> For Donations (Only in Cryptocurrencies) </button>
-<h1 style="margin-top: 78px;">Designed by:<a href="https://twitter.com/GamerHack93" style="color: #f31414;margin-left: 10px;margin-right: 10px;">@GamerHack93</a>A special thanks to all the devs on the scene.</h1>
+
+<div class="hud-panel">
+  <h1 class="titulo">PS4 9.00FW <span>PHREAKER56</span> HOST</h1>
+  <div class="linea-luz"></div>
+  <h2 id="msgs">Loading GoldHEN v2.4b19... Please Wait</h2>
+  <div class="barra-progreso"><div id="barra" class="barra-relleno"></div></div>
+  <div class="creditos">
+    Special Thanks to: <a href="https://twitter.com">@sleirsgoevy</a> ChendoChap <a href="https://twitter.com">@Znullptr</a> SiSTR0 &nbsp;|&nbsp; Host by <span>Phreaker56</span>
+  </div>
 </div>
-<div id=crypto>
-<h1 style="font-size: 18px;color: yellow;">Donate with Bitcoin (BTC):</h1>
-<img src="btc.jpg" width="150" height="150">
-<br>
-<h1 style="font-size: 18px;">bc1q6cnsykmvem6zgw8wag3ygee0jkhtxj6rkp2nrm</h1>
-<br>
-<h1 style="font-size: 18px;color: yellow;">Donate with Ethereum (ETH):</h1>
-<img src="eth.jpg" width="150" height="150">
-<h1 style="font-size: 18px;">0x7Ae1825ddE196925dB8B7832F436cA0eAeaF932c</h1>
-<button class="btn" onclick="load_menu()"> Return </button>
-</div>
+
 <script>
-function donations(){
-document.getElementById("crypto").style.display = "block";
-document.getElementById("menu").style.display = "none";
+function allset(){
+  msgs.innerHTML = LoadedMSG;
+  msgs.style.color = "#00ff9d";
+  msgs.style.textShadow = "0 0 15px rgba(0, 255, 157, 0.8)";
+  document.getElementById("barra").style.width = "100%";
+  document.getElementById("barra").style.background = "#00ff9d";
 }
 
-function load_menu(){
-document.getElementById("menu").style.display = "block";
-document.getElementById("crypto").style.display = "none";
+function load_poc(){
+ var req = new XMLHttpRequest();
+ req.responseType = "arraybuffer";
+ req.open('GET', PLfile);
+ req.send();
+ req.onreadystatechange = function () {
+  if (req.readyState == 4) {
+   PLD = req.response;
+   var payload_buffer = chain.syscall(477, 0, PLD.byteLength*4 , 7, 0x1002, -1, 0);
+   var pl = p.array_from_address(payload_buffer, PLD.byteLength*4);
+   var padding = new Uint8Array(4 - (req.response.byteLength % 4) % 4);
+   var tmp = new Uint8Array(req.response.byteLength + padding.byteLength);
+   tmp.set(new Uint8Array(req.response), 0);
+   tmp.set(padding, req.response.byteLength);
+   var shellcode = new Uint32Array(tmp.buffer);
+   pl.set(shellcode,0);
+   var pthread = p.malloc(0x10);
+   chain.call(libKernelBase.add32(OFFSET_lk_pthread_create), pthread, 0x0, payload_buffer, 0);
+   allset();
+  }
+ };
+}
+
+function jbdone(){
+  LoadedMSG = "GoldHEN v2.4b19 Loaded ...";
+  PLfile = "goldhen_2.4b19.bin";
+  setTimeout(load_poc, 500);
 }
 </script>
 </body>
