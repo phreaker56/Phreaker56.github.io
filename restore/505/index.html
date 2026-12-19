@@ -1,19 +1,100 @@
 <!DOCTYPE html>
 <html>
 <head>
-<title>PS4 Restore Host for 5.05 FW</title>
-<link rel="stylesheet" href="../../style.css">
+<title>PS4 Restore Host 5.05 FW - PHREAKER56</title>
+<style>
+body {
+  background: linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.65)), url('../../900goldhen/bg.jpg') no-repeat center center fixed;
+  background-size: cover;
+  color: #ffffff;
+  font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  text-align: center;
+  margin: 0;
+  padding: 0;
+}
+.hud-panel {
+  background: linear-gradient(90deg, rgba(10, 12, 20, 0) 0%, rgba(10, 12, 20, 0.78) 20%, rgba(10, 12, 20, 0.78) 80%, rgba(10, 12, 20, 0) 100%);
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  width: 85%;
+  margin: 150px auto;
+  padding: 45px 20px;
+}
+.titulo {
+  font-size: 34px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  margin: 0 0 18px 0;
+  color: #ffffff;
+  text-shadow: 0 0 15px rgba(255, 255, 255, 0.35);
+}
+.titulo span {
+  color: #f5b942;
+  text-shadow: 0 0 18px rgba(245, 185, 66, 0.75);
+}
+.linea-luz {
+  height: 2px;
+  width: 55%;
+  margin: 0 auto 45px auto;
+  background: linear-gradient(90deg, rgba(0,229,255,0) 0%, #f5b942 50%, rgba(0,229,255,0) 100%);
+  box-shadow: 0 0 10px rgba(245, 185, 66, 0.6);
+}
+#msgs {
+  font-size: 26px;
+  font-weight: 300;
+  letter-spacing: 2px;
+  color: #38e8ff;
+  text-shadow: 0 0 14px rgba(56, 232, 255, 0.7);
+  margin: 0 0 20px 0;
+}
+.barra-progreso {
+  height: 3px;
+  width: 320px;
+  margin: 0 auto 55px auto;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 3px;
+  overflow: hidden;
+}
+.barra-relleno {
+  height: 100%;
+  width: 65%;
+  background: linear-gradient(90deg, #00c6ff, #f5b942);
+  box-shadow: 0 0 10px #38e8ff;
+}
+.creditos {
+  font-size: 15px;
+  font-weight: 300;
+  letter-spacing: 1px;
+  color: #cccccc;
+}
+.creditos a, .creditos span {
+  color: #f5b942;
+  text-decoration: none;
+  margin: 0 6px;
+}
+</style>
 <script src="exploit.js"></script>
 </head>
 <body onload="setTimeout(exploit, 50);">
-<h1>PS4 Restore Host for 5.05 FW</h1>
-<hr>
-<br>
-<h1 id=msgs style="font-size: 30px;margin-top: 77px;margin-bottom: 455px;">Loading Payload... Please Wait</h1>
-<h1 style="margin-top: 105px;">Special Thanks to:<a href="https://twitter.com/_AlAzif" style="color: #f31414;margin-left: 10px;margin-right: 10px;">@_AlAzif</a>Leeful<a href="https://twitter.com/SpecterDev" style="color: #f31414;margin-left: 10px;margin-right: 10px;">@SpecterDev</a>SiSTR0<a href="https://twitter.com/Prb29327239" style="color: #f31414;margin-left: 10px;margin-right: 10px;">@Prb29327239</a></h1>
+
+<div class="hud-panel">
+  <h1 class="titulo">PS4 RESTORE HOST 5.05 FW <span>PHREAKER56</span></h1>
+  <div class="linea-luz"></div>
+  <h2 id="msgs">Loading Payload... Please Wait</h2>
+  <div class="barra-progreso"><div id="barra" class="barra-relleno"></div></div>
+  <div class="creditos">
+    Special Thanks to: <a href="https://twitter.com/_AlAzif">@_AlAzif</a> Leeful <a href="https://twitter.com/SpecterDev">@SpecterDev</a> SiSTR0 <a href="https://twitter.com/Prb29327239">@Prb29327239</a> &nbsp;|&nbsp; Host by <span>Phreaker56</span>
+  </div>
+</div>
+
 <script>
 function allset(){
-msgs.innerHTML = LoadedMSG
+  msgs.innerHTML = LoadedMSG;
+  msgs.style.color = "#00ff9d";
+  msgs.style.textShadow = "0 0 15px rgba(0, 255, 157, 0.8)";
+  document.getElementById("barra").style.width = "100%";
+  document.getElementById("barra").style.background = "#00ff9d";
 }
 
 function load_payload(){
