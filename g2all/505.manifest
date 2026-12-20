@@ -1,11 +1,13 @@
-CACHE MANIFEST 
+CACHE MANIFEST
+# v2.0 - Phreaker56 Host
 
-CACHE: 
+CACHE:
+bg.jpg
 GoldHEN.svg
 style.css
 goldhen_2.4b19.bin
 index.html
-505\exploit.js
+505/exploit.js
 
-NETWORK: 
-* 
+NETWORK:
+*
