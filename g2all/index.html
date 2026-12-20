@@ -7,7 +7,7 @@
 html, body {
   background-color: #020306;
   background-image:
-    radial-gradient(circle at 50% 50%, rgba(10, 45, 110, 0.55) 0%, rgba(4, 18, 52, 0.78) 42%, rgba(2, 5, 14, 0.96) 76%, #010204 100%);
+    radial-gradient(circle at 50% 50%, rgba(10, 48, 120, 0.58) 0%, rgba(4, 18, 52, 0.80) 42%, rgba(2, 5, 14, 0.96) 76%, #010204 100%);
   color: #ffffff;
   font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   text-align: center;
@@ -25,42 +25,43 @@ html, body {
   height: 100%;
   z-index: 0;
   pointer-events: none;
-  opacity: 0.85;
+  opacity: 0.90;
 }
 .spider-chest {
   position: absolute;
   top: 50%;
   left: 50%;
-  width: 450px;
-  height: 610px;
-  margin-top: -305px;
-  margin-left: -225px;
+  width: 340px;
+  height: 450px;
+  margin-top: -225px;
+  margin-left: -170px;
   z-index: 0;
   pointer-events: none;
-  opacity: 0.94;
+  opacity: 0.96;
 }
 .hud-overlay {
   position: relative;
   z-index: 1;
-  width: 88%;
+  width: 84%;
   margin: 0 auto;
-  padding-top: 38px;
+  padding-top: 26px;
 }
 .top-box {
-  background: linear-gradient(90deg, rgba(2, 3, 6, 0) 0%, rgba(3, 8, 20, 0.86) 20%, rgba(3, 8, 20, 0.86) 80%, rgba(2, 3, 6, 0) 100%);
+  background: linear-gradient(90deg, rgba(2, 3, 6, 0) 0%, rgba(3, 10, 26, 0.88) 18%, rgba(3, 10, 26, 0.88) 82%, rgba(2, 3, 6, 0) 100%);
   border-top: 2px solid #0055ff;
   border-bottom: 2px solid #38e8ff;
-  padding: 16px 20px;
-  box-shadow: 0 0 28px rgba(0, 85, 255, 0.45);
+  border-radius: 50% 50% 100% 100% / 25% 25% 85% 85%;
+  padding: 16px 30px 22px 30px;
+  box-shadow: 0 8px 28px rgba(0, 110, 255, 0.45);
 }
 .titulo {
-  font-size: 34px;
+  font-size: 32px;
   font-weight: 800;
   letter-spacing: 3px;
   text-transform: uppercase;
   margin: 0;
   color: #ffffff;
-  text-shadow: 0 0 16px rgba(56, 232, 255, 0.8);
+  text-shadow: 0 0 16px rgba(56, 232, 255, 0.85);
 }
 .titulo span {
   color: #38e8ff;
@@ -68,34 +69,35 @@ html, body {
 }
 .bottom-box {
   position: fixed;
-  bottom: 38px;
-  left: 6%;
-  right: 6%;
-  background: linear-gradient(90deg, rgba(2, 3, 6, 0) 0%, rgba(3, 8, 20, 0.88) 18%, rgba(3, 8, 20, 0.88) 82%, rgba(2, 3, 6, 0) 100%);
+  bottom: 26px;
+  left: 8%;
+  right: 8%;
+  background: linear-gradient(90deg, rgba(2, 3, 6, 0) 0%, rgba(3, 10, 26, 0.90) 18%, rgba(3, 10, 26, 0.90) 82%, rgba(2, 3, 6, 0) 100%);
   border-top: 2px solid #38e8ff;
   border-bottom: 2px solid #0055ff;
-  padding: 20px 20px;
-  box-shadow: 0 0 28px rgba(0, 85, 255, 0.45);
+  border-radius: 100% 100% 50% 50% / 85% 85% 25% 25%;
+  padding: 24px 30px 16px 30px;
+  box-shadow: 0 -8px 28px rgba(0, 110, 255, 0.45);
 }
 #msgs {
-  font-size: 27px;
+  font-size: 26px;
   font-weight: 700;
   letter-spacing: 2px;
   color: #38e8ff;
   text-shadow: 0 0 16px rgba(0, 140, 255, 0.95);
-  margin: 0 0 14px 0;
+  margin: 0 0 12px 0;
 }
 .barra-container {
-  width: 460px;
-  max-width: 85%;
-  margin: 0 auto 14px auto;
+  width: 440px;
+  max-width: 82%;
+  margin: 0 auto 10px auto;
 }
 .barra-progreso {
   height: 10px;
   width: 100%;
   background: rgba(255, 255, 255, 0.10);
-  border: 1px solid rgba(56, 232, 255, 0.65);
-  border-radius: 8px;
+  border: 1px solid rgba(56, 232, 255, 0.75);
+  border-radius: 20px;
   overflow: hidden;
 }
 .barra-relleno {
@@ -105,19 +107,19 @@ html, body {
   box-shadow: 0 0 16px #0077ff;
 }
 #pct {
-  font-size: 18px;
+  font-size: 17px;
   font-weight: 700;
   color: #ffffff;
   letter-spacing: 2px;
-  margin-top: 6px;
+  margin-top: 5px;
   text-shadow: 0 0 12px #0077ff;
 }
 .creditos {
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 400;
   letter-spacing: 1px;
   color: #d0d8e8;
-  margin-top: 10px;
+  margin-top: 8px;
 }
 .creditos a, .creditos span {
   color: #38e8ff;
@@ -215,13 +217,16 @@ document.addEventListener("DOMContentLoaded", function() {
     <path d="M1280 720 L970 720 C1035 695 1095 655 1155 585 C1115 640 1075 675 1035 698 L1125 692 C1175 655 1218 595 1258 520 C1235 585 1205 640 1172 685 L1280 665 Z"/>
     <path d="M1280 610 C1228 592 1182 552 1128 475 C1178 532 1222 565 1280 582 Z"/>
   </g>
-  <g fill="#70b8ff" opacity="0.55">
+  <g fill="#70b8ff" opacity="0.6">
     <!-- Filos azul RGB en los desgarros -->
     <path d="M18 175 C55 105 95 55 140 22 L152 24 C105 60 65 110 18 175 Z"/>
     <path d="M1262 175 C1225 105 1185 55 1140 22 L1128 24 C1175 60 1215 110 1262 175 Z"/>
     <path d="M22 520 C62 595 105 655 155 692 L168 690 C115 650 70 590 22 520 Z"/>
     <path d="M1258 520 C1218 595 1175 655 1125 692 L1112 690 C1165 650 1210 590 1258 520 Z"/>
   </g>
+  <!-- Arcos RGB envolventes alrededor del pecho -->
+  <path d="M 330 140 Q 640 215 950 140" fill="none" stroke="#38e8ff" stroke-width="2.5" opacity="0.45"/>
+  <path d="M 330 580 Q 640 505 950 580" fill="none" stroke="#38e8ff" stroke-width="2.5" opacity="0.45"/>
 </svg>
 
 <svg class="spider-chest" viewBox="0 0 200 280">
