@@ -1,16 +1,23 @@
 <!DOCTYPE html>
-<html>
+<html style="background-color:#0b0d14;">
 <head>
+<meta charset="utf-8">
 <title>PS4 [5.05] 7.00 - 14.02 FW PHREAKER56 HOST</title>
+<link rel="preload" href="bg.jpg" as="image">
 <style>
-body {
-  background: linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.65)), url('../900goldhen/bg.jpg') no-repeat center center fixed;
+html, body {
+  background-color: #0b0d14;
+  background-image: linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.65)), url('bg.jpg');
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-attachment: fixed;
   background-size: cover;
   color: #ffffff;
   font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   text-align: center;
   margin: 0;
   padding: 0;
+  min-height: 100vh;
 }
 .hud-panel {
   background: linear-gradient(90deg, rgba(10, 12, 20, 0) 0%, rgba(10, 12, 20, 0.78) 20%, rgba(10, 12, 20, 0.78) 80%, rgba(10, 12, 20, 0) 100%);
@@ -74,58 +81,6 @@ body {
   margin: 0 6px;
 }
 </style>
-<script>
-var uaFull = navigator.userAgent;
-var match = uaFull.match(/PlayStation 4[ /]([\d.]+)/i);
-var isPS4 = match !== null;
-var fwVersion = isPS4 ? match[1] : "Unknown";
-var fwNum = parseFloat(fwVersion);
-
-function onScriptError() {
-    msgs.innerHTML = "Content not Found! - Clear Browser Data and Re-Install Cache ...";
-    msgs.style.color = "#ff4d4d";
-}
-
-if (!isPS4) {
-    document.addEventListener("DOMContentLoaded", () => {
-        msgs.innerHTML = "Only for PS4 with Firmware 5.05 and 6.00 to 14.02";
-    });
-} else {
-    if (window.applicationCache.status == '0') {
-        if (fwNum == 5.05 || fwNum == 5.07) {
-            window.location.replace("cache505.html");
-        } else if (fwNum >= 7.00 && fwNum <= 8.52) {
-            window.location.replace("cache700.html");
-        } else if (fwNum >= 9.00 && fwNum <= 14.02) {
-            window.location.replace("cachewobkot.html");
-        } else {
-            document.addEventListener("DOMContentLoaded", () => {
-                msgs.innerHTML = 'Unsupported Firmware: <span style="color: #ff4d4d;">' + fwVersion + '</span>';
-            });
-        }
-    } else {
-        if (fwNum == 5.05 || fwNum == 5.07) {
-            var script = document.createElement('script');
-            script.src = "505/exploit.js";
-            script.onerror = onScriptError;
-            document.head.appendChild(script);
-        }
-        else if (fwNum >= 7.00 && fwNum <= 8.52) {
-            var script = document.createElement('script');
-            script.type = 'module';
-            script.src = "700/alert.js";
-            script.onerror = onScriptError;
-            document.head.appendChild(script);
-        }
-        else if (fwNum >= 9.00 && fwNum <= 14.02) {
-            var script = document.createElement('script');
-            script.src = "wobkot/main.js";
-            script.onerror = onScriptError;
-            document.head.appendChild(script);
-        }
-    }
-}
-</script>
 </head>
 <body>
 
@@ -135,9 +90,59 @@ if (!isPS4) {
   <h2 id="msgs">Loading GoldHEN v2.4b19... Please Wait</h2>
   <div class="barra-progreso"><div id="barra" class="barra-relleno"></div></div>
   <div class="creditos">
-    Special Thanks to: <a href="https://twitter.com/_AlAzif">@_AlAzif</a> ChendoChap <a href="https://x.com/Kameleonre_">@Kameleonre_</a> SiSTR0 Abc &nbsp;|&nbsp; Host by <span>Phreaker56</span>
+    Special Thanks to: <a href="https://twitter.com">@_AlAzif</a> ChendoChap <a href="https://x.com_">@Kameleonre_</a> SiSTR0 Abc &nbsp;|&nbsp; Host by <span>Phreaker56</span>
   </div>
 </div>
 
+<script>
+var uaFull = navigator.userAgent;
+var match = uaFull.match(/PlayStation 4[ /]([\d.]+)/i);
+var isPS4 = match !== null;
+var fwVersion = isPS4 ? match[1] : "Unknown";
+var fwNum = parseFloat(fwVersion);
+
+function onScriptError() {
+  msgs.innerHTML = "Content not Found! - Clear Browser Data and Re-Install Cache ...";
+  msgs.style.color = "#ff4d4d";
+}
+
+function runHost() {
+  if (!isPS4) {
+    msgs.innerHTML = "Only for PS4 with Firmware 5.05 and 6.00 to 14.02";
+    return;
+  }
+  if (window.applicationCache && window.applicationCache.status == '0') {
+    if (fwNum == 5.05 || fwNum == 5.07) {
+      window.location.replace("cache505.html");
+    } else if (fwNum >= 7.00 && fwNum <= 8.52) {
+      window.location.replace("cache700.html");
+    } else if (fwNum >= 9.00 && fwNum <= 14.02) {
+      window.location.replace("cachewobkot.html");
+    } else {
+      msgs.innerHTML = 'Unsupported Firmware: <span style="color: #ff4d4d;">' + fwVersion + '</span>';
+    }
+  } else {
+    if (fwNum == 5.05 || fwNum == 5.07) {
+      var script = document.createElement('script');
+      script.src = "505/exploit.js";
+      script.onerror = onScriptError;
+      document.head.appendChild(script);
+    } else if (fwNum >= 7.00 && fwNum <= 8.52) {
+      var script = document.createElement('script');
+      script.type = 'module';
+      script.src = "700/alert.js";
+      script.onerror = onScriptError;
+      document.head.appendChild(script);
+    } else if (fwNum >= 9.00 && fwNum <= 14.02) {
+      var script = document.createElement('script');
+      script.src = "wobkot/main.js";
+      script.onerror = onScriptError;
+      document.head.appendChild(script);
+    }
+  }
+}
+
+setTimeout(runHost, 200);
+</script>
 </body>
 </html>
