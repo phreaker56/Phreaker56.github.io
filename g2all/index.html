@@ -1,13 +1,13 @@
 <!DOCTYPE html>
-<html style="background-color:#120205;">
+<html style="background-color:#020306;">
 <head>
 <meta charset="utf-8">
 <title>PS4 [5.05] 7.00 - 14.02 FW PHREAKER56 HOST</title>
 <style>
 html, body {
-  background-color: #120205;
+  background-color: #020306;
   background-image:
-    radial-gradient(circle at 50% 50%, rgba(0, 180, 255, 0.35) 0%, rgba(160, 10, 30, 0.78) 38%, rgba(45, 3, 10, 0.96) 75%, #0a0103 100%);
+    radial-gradient(circle at 50% 50%, rgba(10, 45, 110, 0.55) 0%, rgba(4, 18, 52, 0.78) 42%, rgba(2, 5, 14, 0.96) 76%, #010204 100%);
   color: #ffffff;
   font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   text-align: center;
@@ -17,17 +17,27 @@ html, body {
   overflow: hidden;
   position: relative;
 }
+.venom-tears {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.85;
+}
 .spider-chest {
   position: absolute;
   top: 50%;
   left: 50%;
-  width: 440px;
-  height: 600px;
-  margin-top: -300px;
-  margin-left: -220px;
+  width: 450px;
+  height: 610px;
+  margin-top: -305px;
+  margin-left: -225px;
   z-index: 0;
   pointer-events: none;
-  opacity: 0.92;
+  opacity: 0.94;
 }
 .hud-overlay {
   position: relative;
@@ -37,11 +47,11 @@ html, body {
   padding-top: 38px;
 }
 .top-box {
-  background: linear-gradient(90deg, rgba(10, 2, 5, 0) 0%, rgba(12, 4, 10, 0.82) 20%, rgba(12, 4, 10, 0.82) 80%, rgba(10, 2, 5, 0) 100%);
-  border-top: 2px solid #00d2ff;
-  border-bottom: 2px solid #ff1e42;
+  background: linear-gradient(90deg, rgba(2, 3, 6, 0) 0%, rgba(3, 8, 20, 0.86) 20%, rgba(3, 8, 20, 0.86) 80%, rgba(2, 3, 6, 0) 100%);
+  border-top: 2px solid #0055ff;
+  border-bottom: 2px solid #38e8ff;
   padding: 16px 20px;
-  box-shadow: 0 0 25px rgba(0, 210, 255, 0.35);
+  box-shadow: 0 0 28px rgba(0, 85, 255, 0.45);
 }
 .titulo {
   font-size: 34px;
@@ -50,29 +60,29 @@ html, body {
   text-transform: uppercase;
   margin: 0;
   color: #ffffff;
-  text-shadow: 0 0 14px rgba(0, 210, 255, 0.75);
+  text-shadow: 0 0 16px rgba(56, 232, 255, 0.8);
 }
 .titulo span {
-  color: #00e5ff;
-  text-shadow: 0 0 18px #00e5ff;
+  color: #38e8ff;
+  text-shadow: 0 0 20px #0077ff;
 }
 .bottom-box {
   position: fixed;
   bottom: 38px;
   left: 6%;
   right: 6%;
-  background: linear-gradient(90deg, rgba(10, 2, 5, 0) 0%, rgba(10, 4, 12, 0.86) 18%, rgba(10, 4, 12, 0.86) 82%, rgba(10, 2, 5, 0) 100%);
-  border-top: 2px solid #ff1e42;
-  border-bottom: 2px solid #00d2ff;
+  background: linear-gradient(90deg, rgba(2, 3, 6, 0) 0%, rgba(3, 8, 20, 0.88) 18%, rgba(3, 8, 20, 0.88) 82%, rgba(2, 3, 6, 0) 100%);
+  border-top: 2px solid #38e8ff;
+  border-bottom: 2px solid #0055ff;
   padding: 20px 20px;
-  box-shadow: 0 0 25px rgba(255, 30, 66, 0.35);
+  box-shadow: 0 0 28px rgba(0, 85, 255, 0.45);
 }
 #msgs {
   font-size: 27px;
   font-weight: 700;
   letter-spacing: 2px;
-  color: #00e5ff;
-  text-shadow: 0 0 16px rgba(0, 229, 255, 0.9);
+  color: #38e8ff;
+  text-shadow: 0 0 16px rgba(0, 140, 255, 0.95);
   margin: 0 0 14px 0;
 }
 .barra-container {
@@ -83,16 +93,16 @@ html, body {
 .barra-progreso {
   height: 10px;
   width: 100%;
-  background: rgba(255, 255, 255, 0.14);
-  border: 1px solid rgba(0, 229, 255, 0.6);
+  background: rgba(255, 255, 255, 0.10);
+  border: 1px solid rgba(56, 232, 255, 0.65);
   border-radius: 8px;
   overflow: hidden;
 }
 .barra-relleno {
   height: 100%;
   width: 0%;
-  background: linear-gradient(90deg, #ff1e42 0%, #9d00ff 50%, #00e5ff 100%);
-  box-shadow: 0 0 14px #00e5ff;
+  background: linear-gradient(90deg, #002b80 0%, #0066ff 50%, #38e8ff 100%);
+  box-shadow: 0 0 16px #0077ff;
 }
 #pct {
   font-size: 18px;
@@ -100,17 +110,17 @@ html, body {
   color: #ffffff;
   letter-spacing: 2px;
   margin-top: 6px;
-  text-shadow: 0 0 10px #ff1e42;
+  text-shadow: 0 0 12px #0077ff;
 }
 .creditos {
   font-size: 15px;
   font-weight: 400;
   letter-spacing: 1px;
-  color: #e0e0e0;
+  color: #d0d8e8;
   margin-top: 10px;
 }
 .creditos a, .creditos span {
-  color: #00e5ff;
+  color: #38e8ff;
   text-decoration: none;
   margin: 0 6px;
 }
@@ -190,6 +200,30 @@ document.addEventListener("DOMContentLoaded", function() {
 </head>
 <body>
 
+<svg class="venom-tears" viewBox="0 0 1280 720" preserveAspectRatio="none">
+  <g fill="#ffffff">
+    <!-- Desgarros y zarcillos superiores izquierdos -->
+    <path d="M0 0 L280 0 C220 22 170 55 110 115 C145 65 185 35 220 18 L140 22 C95 55 55 105 18 175 C38 115 65 65 95 28 L0 45 Z"/>
+    <path d="M0 95 C45 110 85 145 135 215 C90 165 50 135 0 122 Z"/>
+    <!-- Desgarros y zarcillos superiores derechos -->
+    <path d="M1280 0 L1000 0 C1060 22 1110 55 1170 115 C1135 65 1095 35 1060 18 L1140 22 C1185 55 1225 105 1262 175 C1242 115 1215 65 1185 28 L1280 45 Z"/>
+    <path d="M1280 95 C1235 110 1195 145 1145 215 C1190 165 1230 135 1280 122 Z"/>
+    <!-- Desgarros inferiores izquierdos -->
+    <path d="M0 720 L310 720 C245 695 185 655 125 585 C165 640 205 675 245 698 L155 692 C105 655 62 595 22 520 C45 585 75 640 108 685 L0 665 Z"/>
+    <path d="M0 610 C52 592 98 552 152 475 C102 532 58 565 0 582 Z"/>
+    <!-- Desgarros inferiores derechos -->
+    <path d="M1280 720 L970 720 C1035 695 1095 655 1155 585 C1115 640 1075 675 1035 698 L1125 692 C1175 655 1218 595 1258 520 C1235 585 1205 640 1172 685 L1280 665 Z"/>
+    <path d="M1280 610 C1228 592 1182 552 1128 475 C1178 532 1222 565 1280 582 Z"/>
+  </g>
+  <g fill="#70b8ff" opacity="0.55">
+    <!-- Filos azul RGB en los desgarros -->
+    <path d="M18 175 C55 105 95 55 140 22 L152 24 C105 60 65 110 18 175 Z"/>
+    <path d="M1262 175 C1225 105 1185 55 1140 22 L1128 24 C1175 60 1215 110 1262 175 Z"/>
+    <path d="M22 520 C62 595 105 655 155 692 L168 690 C115 650 70 590 22 520 Z"/>
+    <path d="M1258 520 C1218 595 1175 655 1125 692 L1112 690 C1165 650 1210 590 1258 520 Z"/>
+  </g>
+</svg>
+
 <svg class="spider-chest" viewBox="0 0 200 280">
   <g fill="#ffffff">
     <path d="M100 52 C92 52 88 58 88 66 C88 73 91 79 94 83 C87 91 84 103 87 120 C90 137 94 152 96 158 L100 153 L104 158 C106 152 110 137 113 120 C116 103 113 91 106 83 C109 79 112 73 112 66 C112 58 108 52 100 52 Z"/>
@@ -204,7 +238,7 @@ document.addEventListener("DOMContentLoaded", function() {
     <path d="M92 84 L79 84 L46 135 L58 205 L78 250 L66 202 L56 138 L80 90 L93 88 Z"/>
     <path d="M108 84 L121 84 L154 135 L142 205 L122 250 L134 202 L144 138 L120 90 L107 88 Z"/>
   </g>
-  <g fill="#d6f5ff">
+  <g fill="#bfe0ff">
     <path d="M100 52 C108 52 112 58 112 66 C112 73 109 79 106 83 C113 91 116 103 113 120 C110 137 106 152 104 158 L100 153 Z"/>
   </g>
 </svg>
