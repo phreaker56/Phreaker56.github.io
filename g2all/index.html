@@ -4,58 +4,45 @@
 <meta charset="utf-8">
 <title>PS4 [5.05] 7.00 - 14.02 FW PHREAKER56 HOST</title>
 <style>
-html, body {
-  background: #070b14 url('bg.jpg') no-repeat center center;
+body {
+  background: #070b14 url('bg.jpg') no-repeat;
   background-size: 100% 100%;
   color: #ffffff;
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: Arial, sans-serif;
   text-align: center;
   margin: 0;
-  padding: 0;
-  height: 100%;
-  overflow: hidden;
+  padding: 40px 20px;
 }
-.hud-panel {
-  background-color: rgba(10, 14, 24, 0.72);
-  border-top: 1px solid rgba(56, 232, 255, 0.45);
-  border-bottom: 1px solid rgba(56, 232, 255, 0.45);
-  width: 82%;
-  margin: 185px auto 0 auto;
-  padding: 36px 20px;
-}
-.titulo {
+h1 {
   font-size: 30px;
-  font-weight: 700;
-  letter-spacing: 2px;
+  letter-spacing: 1.5px;
   text-transform: uppercase;
-  margin: 0 0 14px 0;
-  color: #ffffff;
+  margin: 15px 0;
 }
-.titulo span {
+h1 span {
   color: #f5b942;
 }
-.linea-luz {
+hr {
+  border: 0;
   height: 2px;
-  width: 50%;
-  margin: 0 auto 30px auto;
-  background: linear-gradient(90deg, rgba(10, 14, 24, 0) 0%, #f5b942 50%, rgba(10, 14, 24, 0) 100%);
+  width: 60%;
+  background: #f5b942;
+  margin: 20px auto;
 }
 #msgs {
-  font-size: 25px;
-  font-weight: 700;
-  letter-spacing: 1.5px;
+  font-size: 28px;
   color: #38e8ff;
-  margin: 0 0 28px 0;
+  margin-top: 120px;
+  margin-bottom: 240px;
 }
 .creditos {
-  font-size: 14px;
-  letter-spacing: 0.8px;
-  color: #dddddd;
+  font-size: 15px;
+  color: #eeeeee;
 }
 .creditos a, .creditos span {
   color: #f5b942;
   text-decoration: none;
-  margin: 0 5px;
+  margin: 0 8px;
 }
 </style>
 <script>
@@ -66,16 +53,12 @@ var fwVersion = isPS4 ? match[1] : "Unknown";
 var fwNum = parseFloat(fwVersion);
 
 function onScriptError() {
-  var m = document.getElementById("msgs");
-  if (m) {
-    m.innerHTML = "Content not Found! - Clear Browser Data and Re-Install Cache ...";
-    m.style.color = "#ff4d4d";
-  }
+  msgs.innerHTML = "Content not Found! - Clear Browser Data and Re-Install Cache ...";
 }
 
 if (!isPS4) {
   document.addEventListener("DOMContentLoaded", function() {
-    document.getElementById("msgs").innerHTML = "Only for PS4 with Firmware 5.05 and 7.00 to 14.02";
+    msgs.innerHTML = "Only for PS4 with Firmware 5.05 and 7.00 to 14.02";
   });
 } else {
   if (window.applicationCache.status == '0') {
@@ -87,7 +70,7 @@ if (!isPS4) {
       window.location.replace("cachewobkot.html");
     } else {
       document.addEventListener("DOMContentLoaded", function() {
-        document.getElementById("msgs").innerHTML = 'Unsupported Firmware: <span style="color: #ff4d4d;">' + fwVersion + '</span>';
+        msgs.innerHTML = 'Unsupported Firmware: <span style="color: red;">' + fwVersion + '</span>';
       });
     }
   } else {
@@ -113,13 +96,9 @@ if (!isPS4) {
 </script>
 </head>
 <body>
-<div class="hud-panel">
-  <h1 class="titulo">PS4 [5.05] 7.00 - 14.02 FW <span>PHREAKER56</span> HOST</h1>
-  <div class="linea-luz"></div>
-  <h2 id="msgs">Loading GoldHEN v2.4b19... Please Wait</h2>
-  <div class="creditos">
-    Special Thanks to: <a href="https://twitter.com">@_AlAzif</a> ChendoChap <a href="https://x.com_">@Kameleonre_</a> SiSTR0 Abc &nbsp;|&nbsp; Host by <span>Phreaker56</span>
-  </div>
-</div>
+<h1>PS4 [5.05] 7.00 - 14.02 FW <span>PHREAKER56</span> HOST</h1>
+<hr>
+<h1 id="msgs">Loading GoldHEN v2.4b19... Please Wait</h1>
+<h1 class="creditos">Special Thanks to:<a href="https://twitter.com">@_AlAzif</a>ChendoChap<a href="https://x.com_">@Kameleonre_</a>SiSTR0 Abc | Host by <span>Phreaker56</span></h1>
 </body>
 </html>
