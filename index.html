@@ -1,162 +1,110 @@
 <!DOCTYPE html>
-<html style="background-color:#0b0d14;">
+<html>
 <head>
-<meta charset="utf-8">
-<title>PS4 Exploit Host by PHREAKER56</title>
+<title>PHREAKER56 PS4 Exploit Host</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
-html, body {
-  background-color: #0b0d14;
-  background-image: linear-gradient(rgba(5, 8, 15, 0.55), rgba(5, 8, 15, 0.75)), url('bg.jpg');
-  background-repeat: no-repeat;
-  background-position: center center;
-  background-attachment: fixed;
+body {
+  background: linear-gradient(rgba(0, 0, 0, 0.50), rgba(0, 0, 0, 0.75)), url('900goldhen/bg.jpg') no-repeat center center fixed;
   background-size: cover;
   color: #ffffff;
   font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   text-align: center;
   margin: 0;
   padding: 0;
-  min-height: 100vh;
 }
-.hud-panel {
-  background: linear-gradient(90deg, rgba(10, 12, 20, 0) 0%, rgba(10, 14, 24, 0.84) 15%, rgba(10, 14, 24, 0.84) 85%, rgba(10, 12, 20, 0) 100%);
-  border-top: 1px solid rgba(56, 232, 255, 0.35);
-  border-bottom: 1px solid rgba(56, 232, 255, 0.35);
+.contenedor {
+  background: linear-gradient(90deg, rgba(10, 12, 20, 0) 0%, rgba(10, 12, 20, 0.82) 15%, rgba(10, 12, 20, 0.82) 85%, rgba(10, 12, 20, 0) 100%);
+  border-top: 1px solid rgba(56, 232, 255, 0.25);
+  border-bottom: 1px solid rgba(56, 232, 255, 0.25);
   width: 88%;
-  margin: 55px auto;
-  padding: 32px 20px;
+  margin: 110px auto;
+  padding: 40px 20px;
 }
-#msgs {
-  font-size: 30px;
+.titulo {
+  font-size: 38px;
   font-weight: 700;
-  letter-spacing: 2.5px;
+  letter-spacing: 3px;
   text-transform: uppercase;
-  margin: 0 0 14px 0;
-  color: #ffffff;
-  text-shadow: 0 0 15px rgba(56, 232, 255, 0.55);
+  margin: 0 0 12px 0;
+  text-shadow: 0 0 15px rgba(255, 255, 255, 0.3);
 }
-.linea-luz {
-  height: 2px;
-  width: 60%;
-  margin: 0 auto 24px auto;
-  background: linear-gradient(90deg, rgba(0,229,255,0) 0%, #f5b942 50%, rgba(0,229,255,0) 100%);
-  box-shadow: 0 0 10px rgba(245, 185, 66, 0.6);
+.titulo span {
+  color: #38e8ff;
+  text-shadow: 0 0 18px rgba(56, 232, 255, 0.85);
 }
 .subtitulo {
   font-size: 18px;
-  font-weight: 600;
+  font-weight: 300;
   letter-spacing: 2px;
-  text-transform: uppercase;
-  color: #f5b942;
-  margin: 0 0 22px 0;
-  text-shadow: 0 0 12px rgba(245, 185, 66, 0.6);
+  color: #cccccc;
+  margin-bottom: 35px;
+}
+.botones {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 18px;
+  max-width: 850px;
+  margin: 0 auto 45px auto;
 }
 .btn {
-  background-color: rgba(14, 22, 38, 0.88);
-  color: #ffffff;
+  background: rgba(15, 25, 45, 0.75);
   border: 1px solid #38e8ff;
-  border-radius: 6px;
-  padding: 13px 22px;
-  margin: 7px 6px;
-  font-size: 16px;
+  border-radius: 10px;
+  color: #ffffff;
+  font-size: 20px;
   font-weight: 600;
-  letter-spacing: 1px;
-  cursor: pointer;
-  box-shadow: 0 0 10px rgba(56, 232, 255, 0.2);
-  transition: all 0.2s ease;
+  letter-spacing: 1.5px;
+  padding: 16px 32px;
+  text-decoration: none;
+  box-shadow: 0 0 12px rgba(56, 232, 255, 0.25);
+  transition: 0.2s;
 }
 .btn:hover, .btn:focus {
-  background-color: #38e8ff;
-  color: #060911;
-  box-shadow: 0 0 18px rgba(56, 232, 255, 0.85);
+  background: #38e8ff;
+  color: #050a14;
+  box-shadow: 0 0 22px rgba(56, 232, 255, 0.9);
 }
-.btn-multi {
-  border: 2px solid #f5b942;
-  color: #f5b942;
-  box-shadow: 0 0 14px rgba(245, 185, 66, 0.35);
+.btn-destacado {
+  border-color: #f5b942;
+  box-shadow: 0 0 15px rgba(245, 185, 66, 0.45);
 }
-.btn-multi:hover, .btn-multi:focus {
-  background-color: #f5b942;
-  color: #060911;
-  box-shadow: 0 0 20px rgba(245, 185, 66, 0.9);
-}
-.btn-onln {
-  margin-top: 28px;
-  margin-bottom: 10px;
-  width: 440px;
-  max-width: 90%;
-  border-color: rgba(245, 185, 66, 0.65);
+.btn-destacado:hover, .btn-destacado:focus {
+  background: #f5b942;
+  color: #050a14;
+  box-shadow: 0 0 24px rgba(245, 185, 66, 0.95);
 }
 .creditos {
   font-size: 15px;
   font-weight: 300;
   letter-spacing: 1px;
-  color: #cccccc;
-  margin-top: 28px;
+  color: #aaaaaa;
 }
-.creditos a, .creditos span {
-  color: #f5b942;
-  text-decoration: none;
-  margin: 0 6px;
-}
-#crypto {
-  display: none;
-}
-#crypto img {
-  border: 2px solid #38e8ff;
-  border-radius: 8px;
-  margin: 8px 0;
+.creditos span {
+  color: #38e8ff;
 }
 </style>
 </head>
 <body>
-<script>
-var histlength = history.length;
-history.go(-histlength + 2);
-</script>
 
-<div class="hud-panel">
-  <h1 id="msgs">PS4 Exploit Host by <span style="color:#f5b942;">PHREAKER56</span></h1>
-  <div class="linea-luz"></div>
+<div class="contenedor">
+  <h1 class="titulo"><span>PHREAKER56</span> PS4 EXPLOIT HOST</h1>
+  <div class="subtitulo">Selecciona tu versión de Firmware</div>
 
-  <div id="menu">
-    <h2 class="subtitulo">Select Your Firmware</h2>
-    <button class="btn btn-multi" onmouseover="msgs.innerHTML='PS4 GoldHEN Host for 5.05 and 7.00 to 14.02 FW - (Auto Exploit Selection)'" onmouseout="msgs.innerHTML='PS4 Exploit Host by PHREAKER56'" onclick="location.replace('g2all/index.html')"> GoldHEN Multi FW </button>
-    <button class="btn" onmouseover="msgs.innerHTML='PS4 5.05 FW Host v2.5'" onmouseout="msgs.innerHTML='PS4 Exploit Host by PHREAKER56'" onclick="location.replace('505/index.html')"> 5.05 FW v2.5 </button>
-    <a href="672goldhen/index.html"><button class="btn" onmouseover="msgs.innerHTML='PS4 6.72 FW GoldHEN Host'" onmouseout="msgs.innerHTML='PS4 Exploit Host by PHREAKER56'"> 6.72 FW GoldHEN </button></a>
-    <a href="672/index.html"><button class="btn" onmouseover="msgs.innerHTML='PS4 6.72 FW Host v3.0'" onmouseout="msgs.innerHTML='PS4 Exploit Host by PHREAKER56'"> 6.72 FW v3.0 </button></a>
-    <br>
-    <a href="900goldhen/index.html"><button class="btn" onmouseover="msgs.innerHTML='PS4 9.00 FW GoldHEN Host - (FontFaceSet Webkit)'" onmouseout="msgs.innerHTML='PS4 Exploit Host by PHREAKER56'"> 9.00 FW GoldHEN </button></a>
-    <a href="900v3/index.html"><button class="btn" onmouseover="msgs.innerHTML='PS4 9.00 FW Host v3.0 - (FontFaceSet Webkit)'" onmouseout="msgs.innerHTML='PS4 Exploit Host by PHREAKER56'"> 9.00 FW v3.0 </button></a>
-    <br>
-    <button class="btn" onmouseover="msgs.innerHTML='Restore a Host to User’s Guide without using DNS'" onmouseout="msgs.innerHTML='PS4 Exploit Host by PHREAKER56'" onclick="location.replace('restore/index.html')"> Restore Host </button>
-    <br>
-    <button class="btn btn-onln" onmouseover="msgs.innerHTML='If you like my work you can support me with a donation.'" onmouseout="msgs.innerHTML='PS4 Exploit Host by PHREAKER56'" onclick="donations()"> For Donations (Only in Cryptocurrencies) </button>
-    <div class="creditos">
-      Hosted by <span>Phreaker56</span> &nbsp;|&nbsp; Special Thanks to <a href="https://twitter.com">@GamerHack93</a> &amp; Scene Devs
-    </div>
+  <div class="botones">
+    <a href="505/index.html" class="btn">5.05 FW</a>
+    <a href="672goldhen/index.html" class="btn">6.72 GoldHEN</a>
+    <a href="900goldhen/index.html" class="btn btn-destacado">9.00 GoldHEN v2.4b19</a>
+    <a href="900v3/index.html" class="btn">9.00 v3</a>
+    <a href="g2all/index.html" class="btn">GoldHEN All</a>
+    <a href="restore/index.html" class="btn">Restore Host</a>
   </div>
 
-  <div id="crypto">
-    <h2 class="subtitulo">Donate with Bitcoin (BTC):</h2>
-    <img src="btc.jpg" width="140" height="140">
-    <div style="font-size: 16px; color: #38e8ff; margin-bottom: 14px;">bc1q6cnsykmvem6zgw8wag3ygee0jkhtxj6rkp2nrm</div>
-    <h2 class="subtitulo">Donate with Ethereum (ETH):</h2>
-    <img src="eth.jpg" width="140" height="140">
-    <div style="font-size: 16px; color: #38e8ff; margin-bottom: 18px;">0x7Ae1825ddE196925dB8B7832F436cA0eAeaF932c</div>
-    <button class="btn btn-multi" onclick="load_menu()"> Return </button>
+  <div class="creditos">
+    Host personalizado por <span>Phreaker56</span> &nbsp;|&nbsp; Exploits por @sleirsgoevy, ChendoChap, @Znullptr &amp; SiSTR0
   </div>
 </div>
 
-<script>
-function donations() {
-  document.getElementById("crypto").style.display = "block";
-  document.getElementById("menu").style.display = "none";
-}
-function load_menu() {
-  document.getElementById("menu").style.display = "block";
-  document.getElementById("crypto").style.display = "none";
-}
-</script>
 </body>
 </html>
