@@ -6,11 +6,7 @@
 <link rel="preload" href="bg.jpg" as="image">
 <style>
 html, body {
-  background-color: #0b0d14;
-  background-image: linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.65)), url('bg.jpg');
-  background-repeat: no-repeat;
-  background-position: center center;
-  background-attachment: fixed;
+  background: #0b0d14 url('bg.jpg') no-repeat center center;
   background-size: cover;
   color: #ffffff;
   font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
@@ -20,7 +16,7 @@ html, body {
   min-height: 100vh;
 }
 .hud-panel {
-  background: linear-gradient(90deg, rgba(10, 12, 20, 0) 0%, rgba(10, 12, 20, 0.78) 20%, rgba(10, 12, 20, 0.78) 80%, rgba(10, 12, 20, 0) 100%);
+  background: rgba(10, 12, 20, 0.82);
   border-top: 1px solid rgba(255, 255, 255, 0.12);
   border-bottom: 1px solid rgba(255, 255, 255, 0.12);
   width: 85%;
@@ -142,7 +138,7 @@ function runHost() {
   }
 }
 
-setTimeout(runHost, 200);
+setTimeout(runHost, 400);
 </script>
 </body>
 </html>
