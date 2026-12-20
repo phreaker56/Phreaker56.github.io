@@ -1,48 +1,86 @@
 <!DOCTYPE html>
-<html>
+<html style="background-color:#0b0d14;">
 <head>
 <meta charset="utf-8">
 <title>PS4 [5.05] 7.00 - 14.02 FW PHREAKER56 HOST</title>
 <style>
-body {
-  background: #070b14 url('bg.jpg') no-repeat;
-  background-size: 100% 100%;
+html, body {
+  background-color: #0b0d14;
+  background-image: radial-gradient(circle at 50% 50%, #16243b 0%, #0b0d14 70%);
   color: #ffffff;
-  font-family: Arial, sans-serif;
+  font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   text-align: center;
   margin: 0;
-  padding: 40px 20px;
+  padding: 0;
+  min-height: 100vh;
+  overflow: hidden;
 }
-h1 {
-  font-size: 30px;
-  letter-spacing: 1.5px;
+.hud-panel {
+  background: linear-gradient(90deg, rgba(10, 12, 20, 0) 0%, rgba(10, 12, 20, 0.78) 20%, rgba(10, 12, 20, 0.78) 80%, rgba(10, 12, 20, 0) 100%);
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  width: 85%;
+  margin: 95px auto;
+  padding: 35px 20px;
+}
+.titulo {
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: 3px;
   text-transform: uppercase;
-  margin: 15px 0;
+  margin: 0 0 16px 0;
+  color: #ffffff;
+  text-shadow: 0 0 15px rgba(255, 255, 255, 0.35);
 }
-h1 span {
+.titulo span {
   color: #f5b942;
+  text-shadow: 0 0 18px rgba(245, 185, 66, 0.75);
 }
-hr {
-  border: 0;
+.linea-luz {
   height: 2px;
-  width: 60%;
-  background: #f5b942;
-  margin: 20px auto;
+  width: 55%;
+  margin: 0 auto 28px auto;
+  background: linear-gradient(90deg, rgba(0,229,255,0) 0%, #f5b942 50%, rgba(0,229,255,0) 100%);
+  box-shadow: 0 0 10px rgba(245, 185, 66, 0.6);
 }
 #msgs {
-  font-size: 28px;
+  font-size: 25px;
+  font-weight: 300;
+  letter-spacing: 2px;
   color: #38e8ff;
-  margin-top: 120px;
-  margin-bottom: 240px;
+  text-shadow: 0 0 14px rgba(56, 232, 255, 0.7);
+  margin: 0 0 18px 0;
+}
+.barra-progreso {
+  height: 3px;
+  width: 320px;
+  margin: 0 auto 22px auto;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 3px;
+  overflow: hidden;
+}
+.barra-relleno {
+  height: 100%;
+  width: 100%;
+  background: linear-gradient(90deg, #00c6ff, #f5b942);
+  box-shadow: 0 0 10px #38e8ff;
+}
+.spider-logo {
+  width: 115px;
+  height: 160px;
+  margin: 0 auto 20px auto;
+  display: block;
 }
 .creditos {
   font-size: 15px;
-  color: #eeeeee;
+  font-weight: 300;
+  letter-spacing: 1px;
+  color: #cccccc;
 }
 .creditos a, .creditos span {
   color: #f5b942;
   text-decoration: none;
-  margin: 0 8px;
+  margin: 0 6px;
 }
 </style>
 <script>
@@ -53,12 +91,20 @@ var fwVersion = isPS4 ? match[1] : "Unknown";
 var fwNum = parseFloat(fwVersion);
 
 function onScriptError() {
-  msgs.innerHTML = "Content not Found! - Clear Browser Data and Re-Install Cache ...";
+  var m = document.getElementById("msgs");
+  var b = document.getElementById("barra");
+  if (m) {
+    m.innerHTML = "Content not Found! - Clear Browser Data and Re-Install Cache ...";
+    m.style.color = "#ff3b5c";
+  }
+  if (b) {
+    b.style.background = "#ff3b5c";
+  }
 }
 
 if (!isPS4) {
   document.addEventListener("DOMContentLoaded", function() {
-    msgs.innerHTML = "Only for PS4 with Firmware 5.05 and 7.00 to 14.02";
+    document.getElementById("msgs").innerHTML = "Only for PS4 with Firmware 5.05 and 7.00 to 14.02";
   });
 } else {
   if (window.applicationCache.status == '0') {
@@ -70,7 +116,7 @@ if (!isPS4) {
       window.location.replace("cachewobkot.html");
     } else {
       document.addEventListener("DOMContentLoaded", function() {
-        msgs.innerHTML = 'Unsupported Firmware: <span style="color: red;">' + fwVersion + '</span>';
+        document.getElementById("msgs").innerHTML = 'Unsupported Firmware: <span style="color: #ff3b5c;">' + fwVersion + '</span>';
       });
     }
   } else {
@@ -96,9 +142,29 @@ if (!isPS4) {
 </script>
 </head>
 <body>
-<h1>PS4 [5.05] 7.00 - 14.02 FW <span>PHREAKER56</span> HOST</h1>
-<hr>
-<h1 id="msgs">Loading GoldHEN v2.4b19... Please Wait</h1>
-<h1 class="creditos">Special Thanks to:<a href="https://twitter.com">@_AlAzif</a>ChendoChap<a href="https://x.com_">@Kameleonre_</a>SiSTR0 Abc | Host by <span>Phreaker56</span></h1>
+<div class="hud-panel">
+  <h1 class="titulo">PS4 [5.05] 7.00 - 14.02 FW <span>PHREAKER56</span> HOST</h1>
+  <div class="linea-luz"></div>
+  <h2 id="msgs">Loading GoldHEN v2.4b19... Please Wait</h2>
+  <div class="barra-progreso"><div id="barra" class="barra-relleno"></div></div>
+  <svg class="spider-logo" viewBox="0 0 200 280">
+    <g fill="#ffffff">
+      <path d="M100 52 C92 52 88 58 88 66 C88 73 91 79 94 83 C87 91 84 103 87 120 C90 137 94 152 96 158 L100 153 L104 158 C106 152 110 137 113 120 C116 103 113 91 106 83 C109 79 112 73 112 66 C112 58 108 52 100 52 Z"/>
+      <path d="M93 54 C91 49 93 45 96 44 C94 48 95 51 97 53 Z"/>
+      <path d="M107 54 C109 49 107 45 104 44 C106 48 105 51 103 53 Z"/>
+      <path d="M90 64 L74 50 L42 74 L48 22 L54 12 L47 64 L74 44 L91 60 Z"/>
+      <path d="M110 64 L126 50 L158 74 L152 22 L146 12 L153 64 L126 44 L109 60 Z"/>
+      <path d="M89 70 L74 60 L24 105 L28 34 L34 24 L29 94 L74 54 L90 66 Z"/>
+      <path d="M111 70 L126 60 L176 105 L172 34 L166 24 L171 94 L126 54 L110 66 Z"/>
+      <path d="M90 77 L75 72 L22 122 L36 185 L52 212 L42 183 L32 126 L75 78 L91 81 Z"/>
+      <path d="M110 77 L125 72 L178 122 L164 185 L148 212 L158 183 L168 126 L125 78 L109 81 Z"/>
+      <path d="M92 84 L79 84 L46 135 L58 205 L78 250 L66 202 L56 138 L80 90 L93 88 Z"/>
+      <path d="M108 84 L121 84 L154 135 L142 205 L122 250 L134 202 L144 138 L120 90 L107 88 Z"/>
+    </g>
+  </svg>
+  <div class="creditos">
+    Special Thanks to: <a href="https://twitter.com">@_AlAzif</a> ChendoChap <a href="https://x.com_">@Kameleonre_</a> SiSTR0 Abc ... &nbsp;|&nbsp; Host by <span>Phreaker56</span>
+  </div>
+</div>
 </body>
 </html>
