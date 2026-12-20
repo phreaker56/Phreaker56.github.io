@@ -5,9 +5,7 @@
 <title>PS4 [5.05] 7.00 - 14.02 FW PHREAKER56 HOST</title>
 <style>
 html, body {
-  background-color: #070b14;
-  background-repeat: no-repeat;
-  background-position: center center;
+  background: #070b14 url('bg.jpg') no-repeat center center;
   background-size: 100% 100%;
   color: #ffffff;
   font-family: Arial, Helvetica, sans-serif;
@@ -17,58 +15,47 @@ html, body {
   height: 100%;
   overflow: hidden;
 }
-.top-bar {
-  background-color: rgba(7, 11, 20, 0.82);
-  border-bottom: 2px solid #38e8ff;
-  padding: 18px 20px;
+.hud-panel {
+  background-color: rgba(10, 14, 24, 0.72);
+  border-top: 1px solid rgba(56, 232, 255, 0.45);
+  border-bottom: 1px solid rgba(56, 232, 255, 0.45);
+  width: 82%;
+  margin: 185px auto 0 auto;
+  padding: 36px 20px;
 }
 .titulo {
-  font-size: 28px;
+  font-size: 30px;
   font-weight: 700;
-  letter-spacing: 2.5px;
+  letter-spacing: 2px;
   text-transform: uppercase;
-  margin: 0;
+  margin: 0 0 14px 0;
   color: #ffffff;
 }
 .titulo span {
   color: #f5b942;
 }
-.bottom-hud {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  background-color: rgba(7, 11, 20, 0.86);
-  border-top: 2px solid #38e8ff;
-  padding: 22px 20px 26px 20px;
+.linea-luz {
+  height: 2px;
+  width: 50%;
+  margin: 0 auto 30px auto;
+  background: linear-gradient(90deg, rgba(10, 14, 24, 0) 0%, #f5b942 50%, rgba(10, 14, 24, 0) 100%);
 }
 #msgs {
-  font-size: 24px;
+  font-size: 25px;
   font-weight: 700;
   letter-spacing: 1.5px;
   color: #38e8ff;
-  margin: 0 0 14px 0;
-}
-.barra-progreso {
-  height: 4px;
-  width: 380px;
-  margin: 0 auto 16px auto;
-  background-color: #1b2436;
-}
-.barra-relleno {
-  height: 100%;
-  width: 70%;
-  background: linear-gradient(90deg, #00c6ff, #f5b942);
+  margin: 0 0 28px 0;
 }
 .creditos {
   font-size: 14px;
-  letter-spacing: 1px;
-  color: #cccccc;
+  letter-spacing: 0.8px;
+  color: #dddddd;
 }
 .creditos a, .creditos span {
   color: #f5b942;
   text-decoration: none;
-  margin: 0 6px;
+  margin: 0 5px;
 }
 </style>
 <script>
@@ -123,22 +110,13 @@ if (!isPS4) {
     }
   }
 }
-
-window.addEventListener("load", function() {
-  setTimeout(function() {
-    document.body.style.backgroundImage = "url('bg.jpg')";
-  }, 2500);
-});
 </script>
 </head>
 <body>
-<div class="top-bar">
+<div class="hud-panel">
   <h1 class="titulo">PS4 [5.05] 7.00 - 14.02 FW <span>PHREAKER56</span> HOST</h1>
-</div>
-
-<div class="bottom-hud">
+  <div class="linea-luz"></div>
   <h2 id="msgs">Loading GoldHEN v2.4b19... Please Wait</h2>
-  <div class="barra-progreso"><div id="barra" class="barra-relleno"></div></div>
   <div class="creditos">
     Special Thanks to: <a href="https://twitter.com">@_AlAzif</a> ChendoChap <a href="https://x.com_">@Kameleonre_</a> SiSTR0 Abc &nbsp;|&nbsp; Host by <span>Phreaker56</span>
   </div>
