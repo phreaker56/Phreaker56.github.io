@@ -1,16 +1,23 @@
 <!DOCTYPE html>
-<html>
+<html style="background-color:#0b0d14;">
 <head>
+<meta charset="utf-8">
 <title>PS4 9.00FW PHREAKER56 HOST</title>
+<link rel="preload" href="bg.jpg" as="image">
 <style>
-body {
-  background: linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.65)), url('bg.jpg') no-repeat center center fixed;
+html, body {
+  background-color: #0b0d14;
+  background-image: linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.65)), url('bg.jpg');
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-attachment: fixed;
   background-size: cover;
   color: #ffffff;
   font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   text-align: center;
   margin: 0;
   padding: 0;
+  min-height: 100vh;
 }
 .hud-panel {
   background: linear-gradient(90deg, rgba(10, 12, 20, 0) 0%, rgba(10, 12, 20, 0.78) 20%, rgba(10, 12, 20, 0.78) 80%, rgba(10, 12, 20, 0) 100%);
@@ -74,14 +81,12 @@ body {
   margin: 0 6px;
 }
 </style>
-<script src="int64.js"></script>
-<script src="rop.js"></script>
-<script src="kexploit.js"></script>
-<script src="webkit.js"></script>
 </head>
-<body onload="setTimeout(poc, 50);">
+<body onload="setTimeout(poc, 300);">
 <script>
-if (window.applicationCache.status=='0'){window.location.replace("cache.html");}
+if (window.applicationCache && window.applicationCache.status == '0') {
+  window.location.replace("cache.html");
+}
 </script>
 
 <div class="hud-panel">
@@ -94,6 +99,10 @@ if (window.applicationCache.status=='0'){window.location.replace("cache.html");}
   </div>
 </div>
 
+<script src="int64.js"></script>
+<script src="rop.js"></script>
+<script src="kexploit.js"></script>
+<script src="webkit.js"></script>
 <script>
 function allset(){
   msgs.innerHTML = LoadedMSG;
