@@ -1,87 +1,95 @@
 <!DOCTYPE html>
-<html style="background-color:#040508;">
+<html style="background-color:#070c14;">
 <head>
 <meta charset="utf-8">
 <title>PS4 [5.05] 7.00 - 14.02 FW PHREAKER56 HOST</title>
 <style>
 html, body {
-  background-color: #040508;
-  background-image: radial-gradient(circle at 50% 54%, #0a2a4a 0%, #051120 38%, #040508 72%);
+  background-color: #070c14;
+  background-image: radial-gradient(circle at 20% 80%, #102a42 0%, #070c14 55%), radial-gradient(circle at 80% 20%, #2b2110 0%, #070c14 55%);
   color: #ffffff;
   font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   text-align: center;
   margin: 0;
   padding: 0;
-  min-height: 100vh;
+  height: 100vh;
   overflow: hidden;
+  position: relative;
 }
-.hud-panel {
-  background: linear-gradient(90deg, rgba(4, 5, 8, 0) 0%, rgba(6, 10, 18, 0.85) 18%, rgba(6, 10, 18, 0.85) 82%, rgba(4, 5, 8, 0) 100%);
-  border-top: 1px solid rgba(0, 210, 255, 0.45);
-  border-bottom: 1px solid rgba(0, 210, 255, 0.45);
-  box-shadow: 0 0 28px rgba(0, 170, 255, 0.18);
-  width: 88%;
-  margin: 45px auto;
-  padding: 28px 20px;
+.ps-symbols {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 820px;
+  height: 460px;
+  margin-top: -230px;
+  margin-left: -410px;
+  z-index: 0;
+  pointer-events: none;
+}
+.hud-box {
+  position: relative;
+  z-index: 1;
+  width: 640px;
+  margin: 165px auto 0 auto;
+  padding: 42px 35px 36px 35px;
+  background-color: rgba(11, 17, 28, 0.88);
+  border: 1px solid rgba(245, 185, 66, 0.45);
+  border-radius: 14px;
+  box-shadow: 0 0 35px rgba(0, 0, 0, 0.85), inset 0 0 20px rgba(245, 185, 66, 0.12);
 }
 .titulo {
-  font-size: 32px;
+  font-size: 30px;
   font-weight: 700;
-  letter-spacing: 3px;
-  text-transform: uppercase;
-  margin: 0 0 14px 0;
+  letter-spacing: 1.5px;
+  margin: 0 0 18px 0;
   color: #ffffff;
-  text-shadow: 0 0 14px rgba(0, 210, 255, 0.45);
+  text-shadow: 0 0 12px rgba(245, 185, 66, 0.4);
 }
 .titulo span {
-  color: #38e8ff;
-  text-shadow: 0 0 18px rgba(56, 232, 255, 0.85);
+  color: #f5b942;
 }
-.linea-luz {
-  height: 2px;
-  width: 60%;
-  margin: 0 auto 22px auto;
-  background: linear-gradient(90deg, rgba(0,229,255,0) 0%, #00b4ff 30%, #38e8ff 50%, #00b4ff 70%, rgba(0,229,255,0) 100%);
-  box-shadow: 0 0 12px rgba(56, 232, 255, 0.75);
+.linea-dorada {
+  height: 1px;
+  width: 85%;
+  margin: 0 auto 30px auto;
+  background: linear-gradient(90deg, rgba(245,185,66,0) 0%, #f5b942 50%, rgba(245,185,66,0) 100%);
 }
 #msgs {
-  font-size: 25px;
-  font-weight: 400;
-  letter-spacing: 2px;
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: 1px;
   color: #38e8ff;
-  text-shadow: 0 0 16px rgba(56, 232, 255, 0.85);
-  margin: 0 0 16px 0;
+  text-shadow: 0 0 12px rgba(56, 232, 255, 0.75);
+  margin: 0 0 22px 0;
+}
+.barra-wrap {
+  width: 420px;
+  margin: 0 auto 30px auto;
 }
 .barra-progreso {
-  height: 3px;
-  width: 340px;
-  margin: 0 auto 14px auto;
-  background: rgba(255, 255, 255, 0.12);
-  border-radius: 3px;
+  height: 8px;
+  width: 100%;
+  background-color: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(245, 185, 66, 0.55);
+  border-radius: 6px;
   overflow: hidden;
 }
 .barra-relleno {
   height: 100%;
   width: 100%;
-  background: linear-gradient(90deg, #0066ff, #00d2ff, #38e8ff);
-  box-shadow: 0 0 12px #00d2ff;
-}
-.spider-logo {
-  width: 210px;
-  height: 285px;
-  margin: 0 auto 14px auto;
-  display: block;
+  background: linear-gradient(90deg, #f5b942 0%, #ffe082 55%, #38e8ff 100%);
+  box-shadow: 0 0 12px #38e8ff;
 }
 .creditos {
-  font-size: 15px;
-  font-weight: 300;
-  letter-spacing: 1px;
+  font-size: 13px;
+  letter-spacing: 0.8px;
   color: #cccccc;
 }
 .creditos a, .creditos span {
-  color: #38e8ff;
+  color: #f5b942;
   text-decoration: none;
-  margin: 0 6px;
+  margin: 0 5px;
 }
 </style>
 <script>
@@ -143,32 +151,34 @@ if (!isPS4) {
 </script>
 </head>
 <body>
-<div class="hud-panel">
-  <h1 class="titulo">PS4 [5.05] 7.00 - 14.02 FW <span>PHREAKER56</span> HOST</h1>
-  <div class="linea-luz"></div>
+
+<svg class="ps-symbols" viewBox="0 0 820 460">
+  <g fill="none" stroke="#f5b942" stroke-width="10" stroke-linejoin="round" opacity="0.55">
+    <!-- Triangulo arriba izquierda -->
+    <polygon points="110,20 40,145 180,145" transform="rotate(-12 110 90)"/>
+    <!-- Circulo arriba derecha -->
+    <circle cx="705" cy="95" r="65"/>
+    <!-- Cruz abajo izquierda -->
+    <g transform="rotate(28 110 365)">
+      <line x1="50" y1="365" x2="170" y2="365"/>
+      <line x1="110" y1="305" x2="110" y2="425"/>
+    </g>
+    <!-- Cuadrado abajo derecha -->
+    <rect x="645" y="305" width="120" height="120" rx="6" transform="rotate(14 705 365)"/>
+  </g>
+</svg>
+
+<div class="hud-box">
+  <h1 class="titulo"><span>PS4 7.00 - 14.02 FW</span> PHREAKER56 Host</h1>
+  <div class="linea-dorada"></div>
   <h2 id="msgs">Loading GoldHEN v2.4b19... Please Wait</h2>
-  <div class="barra-progreso"><div id="barra" class="barra-relleno"></div></div>
-  <svg class="spider-logo" viewBox="0 0 200 280">
-    <g fill="#ffffff">
-      <path d="M100 52 C92 52 88 58 88 66 C88 73 91 79 94 83 C87 91 84 103 87 120 C90 137 94 152 96 158 L100 153 L104 158 C106 152 110 137 113 120 C116 103 113 91 106 83 C109 79 112 73 112 66 C112 58 108 52 100 52 Z"/>
-      <path d="M93 54 C91 49 93 45 96 44 C94 48 95 51 97 53 Z"/>
-      <path d="M107 54 C109 49 107 45 104 44 C106 48 105 51 103 53 Z"/>
-      <path d="M90 64 L74 50 L42 74 L48 22 L54 12 L47 64 L74 44 L91 60 Z"/>
-      <path d="M110 64 L126 50 L158 74 L152 22 L146 12 L153 64 L126 44 L109 60 Z"/>
-      <path d="M89 70 L74 60 L24 105 L28 34 L34 24 L29 94 L74 54 L90 66 Z"/>
-      <path d="M111 70 L126 60 L176 105 L172 34 L166 24 L171 94 L126 54 L110 66 Z"/>
-      <path d="M90 77 L75 72 L22 122 L36 185 L52 212 L42 183 L32 126 L75 78 L91 81 Z"/>
-      <path d="M110 77 L125 72 L178 122 L164 185 L148 212 L158 183 L168 126 L125 78 L109 81 Z"/>
-      <path d="M92 84 L79 84 L46 135 L58 205 L78 250 L66 202 L56 138 L80 90 L93 88 Z"/>
-      <path d="M108 84 L121 84 L154 135 L142 205 L122 250 L134 202 L144 138 L120 90 L107 88 Z"/>
-    </g>
-    <g fill="#bfefff">
-      <path d="M100 52 C108 52 112 58 112 66 C112 73 109 79 106 83 C113 91 116 103 113 120 C110 137 106 152 104 158 L100 153 Z"/>
-    </g>
-  </svg>
+  <div class="barra-wrap">
+    <div class="barra-progreso"><div id="barra" class="barra-relleno"></div></div>
+  </div>
   <div class="creditos">
-    Special Thanks to: <a href="https://twitter.com">@_AlAzif</a> ChendoChap <a href="https://x.com_">@Kameleonre_</a> SiSTR0 Abc ... &nbsp;|&nbsp; Host by <span>Phreaker56</span>
+    Special Thanks to: <a href="https://twitter.com">@_AlAzif</a> ChendoChap <a href="https://x.com_">@Kameleonre_</a> SiSTR0 Abc &nbsp;|&nbsp; Host by <span>Phreaker56</span>
   </div>
 </div>
+
 </body>
 </html>
